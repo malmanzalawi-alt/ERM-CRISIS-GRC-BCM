@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>تقييم النضج الوطني (50 معياراً) - مجلس المخاطر الوطنية</title>
+  <style>
+    :root {
+      --bg-dark: #090e1a;
+      --card-bg: #131c2e;
+      --card-hover: #1a263d;
+      --border-color: #26354d;
+      --primary: #2563eb;
+      --primary-active: #1e3a8a;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 16px 14px 40px 14px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .header h1 {
+      font-size: 0.98rem;
+      margin: 0;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+
+    .header small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .author-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.74rem;
+      color: #94a3b8;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    .jump-select {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.8rem;
+      max-width: 130px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--card-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .category-tag {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #38bdf8;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .std-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      color: #a7f3d0;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .question-title {
+      font-size: 1.22rem;
+      line-height: 1.55;
+      margin: 0 0 12px 0;
+      font-weight: 700;
+    }
+
+    .section-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    .maturity-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .option-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 12px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover {
+      background: var(--card-hover);
+      border-color: #64748b;
+    }
+
+    .option-btn.active {
+      background: var(--primary-active);
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 1px #3b82f6;
+    }
+
+    .option-btn .num {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .option-btn .label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .info-box {
+      border: 1px dashed var(--border-color);
+      background: rgba(19, 28, 46, 0.7);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .evidence-btn {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 10px 4px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .evidence-btn.active {
+      background: var(--primary-active);
+      border-color: #3b82f6;
+    }
+
+    .evidence-desc {
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      margin-bottom: 9px;
+      line-height: 1.45;
+    }
+
+    .expected-evidence {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-prev {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-next {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-success {
+      background: #059669;
+      color: white;
+    }
+
+    .btn-prev:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* شاشة النتائج */
+    .result-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .score-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      border: 6px solid #10b981;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px auto;
+    }
+
+    .score-circle span {
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-box {
+      background: rgba(9, 14, 26, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .kpi-box strong {
+      display: block;
+      font-size: 1.1rem;
+      color: #60a5fa;
+    }
+
+    .kpi-box span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .domain-box {
+      background: rgba(9, 14, 26, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .domain-row {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(38, 53, 77, 0.6);
+      font-size: 0.86rem;
+    }
+
+    .domain-row:last-child {
+      border-bottom: none;
+    }
+
+    .domain-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .domain-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 5px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: #38bdf8;
+    }
+
+    .gap-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .gap-item {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.22);
+      font-size: 0.84rem;
+    }
+
+    .gap-item:last-child {
+      border-bottom: none;
+    }
+
+    .gap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .pill-gap {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+      white-space: nowrap;
+      height: fit-content;
+    }
+
+    .summary-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.85rem;
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      white-space: nowrap;
+      height: fit-content;
+    }
+
+    .std-note {
+      color: #a7f3d0;
+      font-size: 0.78rem;
+      margin-top: 3px;
+    }
+
+    .footer-credit {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media print {
+      body { background: white; color: black; padding: 0; }
+      .nav-buttons, .action-grid, .jump-select { display: none !important; }
+      .result-card, .domain-box, .gap-box, .kpi-box { border: 1px solid #ccc; background: white; color: black; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app"></div>
+
+  <script>
+    const AUTHOR_NAME = "Mohammed Almanzalawi";
+
+    const maturityLevels = [
+      { level: 0, label: "غير موجود", desc: "0 – غير موجود: لا توجد هيكلة أو ممارسات أو وثائق معتمدة لهذا المتطلب الوطني." },
+      { level: 1, label: "مبدئي", desc: "1 – مبدئي: جهود فردية غير موثقة وتُفعّل كردة فعل عند وقوع الحوادث فقط." },
+      { level: 2, label: "جزئي", desc: "2 – جزئي: توجد مسودات سياسات أو تطبيق جزئي في بعض الإدارات دون شمولية." },
+      { level: 3, label: "مطبّق", desc: "3 – مطبّق: موثق ومعتمد ومطبّق رسمياً وفق متطلبات الأمانة العامة لمجلس المخاطر الوطنية." },
+      { level: 4, label: "يُقاس", desc: "4 – يُقاس: يتم قياس الفعالية بمؤشرات أداء وجاهزية (KRIs/KPIs) واختبارات دورية." },
+      { level: 5, label: "متميز", desc: "5 – متميز: مدمج بالكامل في القرارات والثقافة المؤسسية، ويتكامل استباقياً مع المنظومة الوطنية." }
+    ];
+
+    const evidenceOptions = [
+      { id: "none", label: "لا يوجد", desc: "«لا يوجد» يعني عدم توفر أي وثيقة أو سجل يثبت الامتثال للمتطلب." },
+      { id: "partial", label: "جزئي", desc: "«جزئي» يعني وجود مسودة أو مستند غير معتمد أو لا يغطي كافة نطاقات المنشأة." },
+      { id: "complete", label: "مكتمل", desc: "«مكتمل» يعني أن المستند موجود ومعتمد رسمياً، وجاهز للتقديم عند التدقيق الوطني." },
+      { id: "unknown", label: "لا أعلم", desc: "«لا أعلم» يعني الحاجة للتحقق مع الوحدة التنظيمية المختصة بالمنشأة." }
+    ];
+
+    const standardsList = [
+      { key: "NRC", label: "NRC (مجلس المخاطر الوطنية)" },
+      { key: "ISO 31000", label: "ISO 31000 (إدارة المخاطر)" },
+      { key: "ISO 22301", label: "ISO 22301 (استمرارية الأعمال)" },
+      { key: "COSO", label: "COSO ERM (الحوكمة والمخاطر)" }
+    ];
+
+    const questions = [
+      // المحور الأول: الحوكمة والهيكلة التنظيمية (1-9)
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "الوحدة التنظيمية (دليل 10/12)", standardsRef: "NRC (دليل 10/12) | ISO 31000 (بند 5.2) | ISO 22301 (بند 5.3) | COSO (الحوكمة)", question: "هل تم إنشاء وحدة تنظيمية مستقلة لإدارة المخاطر والطوارئ واستمرارية الأعمال ترتبط بصاحب الصلاحية؟", expectedEvidence: "الهيكل التنظيمي المعتمد، قرار إنشاء الوحدة التنظيمية، وميثاق العمل وفق دليل الوحدات واللجان." },
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "اللجنة العليا للمخاطر والصمود", standardsRef: "NRC | ISO 31000 (بند 5.2) | ISO 22301 (بند 5.1) | COSO (المبدأ 2)", question: "هل تم تشكيل لجنة عليا لإدارة المخاطر والطوارئ واستمرارية الأعمال برئاسة صاحب الصلاحية أو من ينيبه وتجتمع دورياً؟", expectedEvidence: "قرار تشكيل اللجنة، ميثاق الصلاحيات، جدول الاجتماعات الدورية، والمحاضر المعتمدة." },
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "السياسة والإطار العام", standardsRef: "NRC | ISO 31000 (بند 5.3) | ISO 22301 (بند 5.2) | COSO (الحوكمة)", question: "هل تمتلك المنشأة سياسة وإطاراً معتمداً لإدارة المخاطر والطوارئ واستمرارية الأعمال متوائماً مع الإطار الوطني؟", expectedEvidence: "وثيقة السياسة والإطار العام المعتمدة من الإدارة العليا والمحدثة سنوياً." },
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "الأدوار والمسؤوليات (RACI)", standardsRef: "NRC | ISO 31000 (بند 5.4) | ISO 22301 (بند 5.3) | COSO (المبدأ 5)", question: "هل تم تحديد وتوثيق الأدوار والمسؤوليات والصلاحيات لجميع المستويات الإدارية (خطوط الدفاع الثلاثة)؟", expectedEvidence: "مصفوفة المسؤوليات والصلاحيات (RACI)، وبطاقات الوصف الوظيفي المعتمدة." },
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "الموارد والميزانية", standardsRef: "NRC | ISO 31000 (بند 5.5) | ISO 22301 (بند 7.1) | COSO (الموارد)", question: "هل يتم تخصيص موارد مالية وبشرية وتقنية كافية ومستدامة لدعم برامج المخاطر واستمرارية الأعمال؟", expectedEvidence: "اعتماد الميزانية السنوية للوحدة، خطة القوى العاملة، وسجل الموارد المخصصة." },
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "تحديد السياق والأطراف المعنية", standardsRef: "NRC | ISO 31000 (بند 6.3) | ISO 22301 (بند 4.1–4.2) | COSO (الاستراتيجية)", question: "هل يتم تحليل السياق الداخلي والخارجي للمنشأة وتحديد المتطلبات التنظيمية والتشريعية وأصحاب المصلحة؟", expectedEvidence: "وثيقة تحليل السياق المؤسسي (PESTLE/SWOT)، وسجل الالتزامات التنظيمية والتشريعية." },
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "نطاق التطبيق", standardsRef: "NRC | ISO 31000 (بند 5.4) | ISO 22301 (بند 4.3) | COSO (الحوكمة)", question: "هل تم تحديد نطاق نظام إدارة المخاطر والطوارئ واستمرارية الأعمال ليشمل كافة الفروع والخدمات الحيوية؟", expectedEvidence: "وثيقة نطاق التطبيق المعتمدة التي تغطي كافة الإدارات والمواقع الجغرافية." },
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "الاندماج في التخطيط الاستراتيجي", standardsRef: "NRC | ISO 31000 (بند 5.4) | ISO 22301 (بند 4.4) | COSO (المبدأ 6–9)", question: "هل تُدمج مخرجات إدارة المخاطر واستمرارية الأعمال في الخطة الاستراتيجية للمنشأة والمشاريع الكبرى؟", expectedEvidence: "تقارير تقييم مخاطر الاستراتيجية والمشاريع الرأسمالية قبل اعتمادها." },
+      { domain: "1. الحوكمة والهيكلة التنظيمية", category: "التنسيق مع الجهات الإشرافية والوطنية", standardsRef: "NRC | ISO 31000 (بند 6.2) | ISO 22301 (بند 4.2) | COSO (الاتصال)", question: "هل توجد آلية رسمية ومعتمدة للتواصل والتنسيق وتبادل البيانات مع الأمانة العامة لمجلس المخاطر الوطنية والجهة القطاعية؟", expectedEvidence: "قائمة ضباط الاتصال المعتمدين، وبروتوكول تبادل التقارير والبيانات الدورية." },
+
+      // المحور الثاني: إدارة المخاطر المؤسسية والوطنية (10-18)
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "منهجية تقييم المخاطر", standardsRef: "NRC | ISO 31000 (بند 6.4) | COSO (المبدأ 10–12)", question: "هل تعتمد المنشأة منهجية ومعايير موحدة لقياس احتمالية وأثر المخاطر وتحديد مستوى تقبل المخاطر (Risk Appetite)؟", expectedEvidence: "دليل منهجية إدارة المخاطر، ومصفوفة الاحتمالية والأثر، ووثيقة تقبل المخاطر المعتمدة." },
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "المواءمة مع سجل المخاطر الوطنية", standardsRef: "NRC | ISO 31000 (بند 6.4.2) | COSO (المبدأ 10)", question: "هل يتم تحديد وتقييم المخاطر المؤسسية وربطها بسجل المخاطر الوطنية والمخاطر القطاعية ذات العلاقة؟", expectedEvidence: "سجل المخاطر المؤسسي المربوط بتصنيفات سجل المخاطر الوطنية." },
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "تحديد المخاطر الناشئة", standardsRef: "NRC | ISO 31000 (بند 6.4.2) | COSO (الاستراتيجية والأداء)", question: "هل تمتلك المنشأة آلية استباقية لرصد وتحليل المخاطر الناشئة والمتسارعة (التقنية، المناخية، الجيوسياسية، التشغيلية)؟", expectedEvidence: "تقارير مسح الأفق (Horizon Scanning)، وسجل المخاطر الناشئة." },
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "تحليل المخاطر المترابطة", standardsRef: "NRC | ISO 31000 (بند 6.4.3) | COSO (المبدأ 12)", question: "هل يتم تحليل الترابط والتأثير المتبادل بين المخاطر المختلفة (المخاطر المركبة والمتتالية Cascading Risks)؟", expectedEvidence: "دراسات تحليل السيناريوهات المركبة وخرائط ترابط المخاطر." },
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "خطط معالجة المخاطر", standardsRef: "NRC | ISO 31000 (بند 6.5) | ISO 22301 (بند 8.3) | COSO (المبدأ 13)", question: "هل توجد خطط معالجة موثقة لكل خطر يتجاوز حد التقبل، محددة بملاك للمخاطر وجدول زمني ومؤشرات إنجاز؟", expectedEvidence: "سجل خطط معالجة المخاطر (Risk Treatment Plans) وتقارير متابعة التنفيذ." },
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "مؤشرات المخاطر الرئيسية (KRIs)", standardsRef: "NRC | ISO 31000 (بند 6.6) | COSO (المبدأ 14)", question: "هل تم تحديد وتفعيل مؤشرات مخاطر رئيسية (KRIs) بحدود إنذار مبكر لمتابعة تغير مستويات المخاطر؟", expectedEvidence: "لوحة مؤشرات المخاطر الرئيسية (KRIs Dashboard) وعتبات التنبيه المعتمدة." },
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "المخاطر التشغيلية والسيبرانية", standardsRef: "NRC | ISO 31000 (بند 6.4) | ISO 22301 (بند 8.2.3) | COSO (الأداء)", question: "هل يتم تكامل تقييم المخاطر التشغيلية مع مخاطر الأمن السيبراني وحماية البيانات والبنية التحتية الحساسة؟", expectedEvidence: "تقارير تقييم المخاطر التقنية والسيبرانية وتكاملها مع السجل المؤسسي." },
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "الإبلاغ عن الحوادث والوشيكة الوقوع", standardsRef: "NRC | ISO 31000 (بند 6.6) | ISO 22301 (بند 10.1) | COSO (المراجعة)", question: "هل يوجد نظام مركزي للإبلاغ عن الحوادث التشغيلية والحوادث وشيكة الوقوع (Near Misses) وتحليل أسبابها الجذرية؟", expectedEvidence: "سجل الحوادث المؤسسي، ونماذج تحليل الأسباب الجذرية (RCA)." },
+      { domain: "2. إدارة المخاطر المؤسسية والوطنية", category: "رفع تقارير المخاطر الدورية", standardsRef: "NRC | ISO 31000 (بند 6.7) | COSO (المبدأ 14–15)", question: "هل تُرفع تقارير دورية شاملة عن حالة المخاطر والانحرافات للجنة العليا والإدارة التنفيذية لاتخاذ القرار؟", expectedEvidence: "التقارير الربع سنوية لحالة المخاطر، وقرارات اللجنة العليا المرتبطة بها." },
+
+      // المحور الثالث: إدارة استمرارية الأعمال (19-28)
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "تحليل أثر الأعمال (BIA)", standardsRef: "NRC | ISO 22301 (بند 8.2.2) | COSO (المخاطر التشغيلية)", question: "هل تم تنفيذ وتحديث تحليل أثر الأعمال (BIA) لتحديد الأنشطة والخدمات الأساسية والعمليات الحرجة؟", expectedEvidence: "تقرير تحليل أثر الأعمال (BIA) المعتمد والمحدث سنوياً أو عند التغيير الجوهري." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "تحديد MTPD و RTO و RPO", standardsRef: "NRC | ISO 22301 (بند 8.2.2)", question: "هل تم تحديد أقصى فترة انقطاع مقبولة (MTPD)، وزمن التعافي المستهدف (RTO)، ونقطة الاستعادة (RPO) لكل خدمة حرجة؟", expectedEvidence: "جداول معايير التعافي المعتمدة ضمن مخرجات تحليل أثر الأعمال." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "استراتيجيات وحلول الاستمرارية", standardsRef: "NRC | ISO 22301 (بند 8.3) | ISO 31000 (بند 6.5)", question: "هل تم اختيار واعتماد استراتيجيات استمرارية أعمال واقعية (مواقع بديلة، أنظمة احتياطية، تعدد الموردين، العمل عن بُعد)؟", expectedEvidence: "وثيقة استراتيجيات وحلول استمرارية الأعمال المعتمدة ومقارنة التكلفة بالعائد." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "خطط استمرارية الأعمال (BCP)", standardsRef: "NRC | ISO 22301 (بند 8.4)", question: "هل تمتلك كافة الإدارات الحيوية خطط استمرارية أعمال (BCP) تفصيلية وموثقة وقابلة للتنفيذ الفوري عند الانقطاع؟", expectedEvidence: "خطط استمرارية الأعمال (BCP) المعتمدة لكل إدارة وخدمة حرجة." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "التعافي من الكوارث التقنية (DRP)", standardsRef: "NRC | ISO 22301 (بند 8.4.4)", question: "هل تتوفر خطة تعافٍ من الكوارث التقنية (IT DRP) متوافقة مع أزمنة التعافي (RTO/RPO) المحددة في تحليل أثر الأعمال؟", expectedEvidence: "خطة التعافي من الكوارث التقنية، ونتائج اختبارات النسخ الاحتياطي والاستعادة." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "استمرارية سلاسل الإمداد", standardsRef: "NRC | ISO 22301 (بند 8.4) | ISO 31000 (بند 6.5) | COSO (الأداء)", question: "هل يتم تقييم مخاطر الموردين الحرجين ومقدمي الخدمات الخارجيين وضمان وجود خطط استمرارية لديهم؟", expectedEvidence: "سجل الموردين الحرجين، بنود استمرارية الأعمال في العقود، وتقييم خططهم." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "حماية السلع والخدمات الأساسية", standardsRef: "NRC | ISO 22301 (بند 8.2)", question: "هل تضمن الخطط استمرارية توفير السلع الضرورية والخدمات الحيوية للمستفيدين في الظروف الاستثنائية وفق اللائحة الفنية؟", expectedEvidence: "خطط ضمان الإمداد والخدمات الأساسية للجمهور والجهات المستفيدة." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "المواقع البديلة والموارد الحيوية", standardsRef: "NRC | ISO 22301 (بند 7.1 & 8.4)", question: "هل تم تجهيز وتأمين مواقع عمل بديلة ومصادر طاقة واتصالات احتياطية جاهزة للتشغيل خلال الزمن المستهدف؟", expectedEvidence: "عقود أو جاهزية المواقع البديلة، وسجلات فحص المولدات ووسائل الاتصال البديلة." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "إجراءات العودة للوضع الطبيعي", standardsRef: "NRC | ISO 22301 (بند 8.4.5)", question: "هل تتضمن الخطط إجراءات واضحة للانتقال التدريجي والآمن من وضع الاستمرارية المؤقت إلى التشغيل الطبيعي؟", expectedEvidence: "بروتوكولات التعافي وإعادة التشغيل الطبيعي (Return to Normal Operations)." },
+      { domain: "3. إدارة استمرارية الأعمال (BCM)", category: "تحديث خطط الاستمرارية", standardsRef: "NRC | ISO 22301 (بند 7.5 & 9.3)", question: "هل يتم مراجعة وتحديث خطط استمرارية الأعمال وتحليل أثر الأعمال بشكل دوري أو بعد أي تغيير تنظيمي أو تقني؟", expectedEvidence: "سجل مراجعة وتحديث الوثائق (Document Control Log) وتواريخ الاعتماد." },
+
+      // المحور الرابع: إدارة الطوارئ والأزمات والكوارث (29-37)
+      { domain: "4. إدارة الطوارئ والأزمات", category: "تقييم مخاطر الطوارئ والكوارث", standardsRef: "NRC | ISO 31000 (بند 6.4) | ISO 22301 (بند 8.2.3)", question: "هل تم تحديد وتقييم سيناريوهات الطوارئ والأزمات والكوارث المحتملة (الطبيعية، الصناعية، الأمنية، الصحية)؟", expectedEvidence: "سجل سيناريوهات الطوارئ والأزمات وخرائط المخاطر الجغرافية والموقعية." },
+      { domain: "4. إدارة الطوارئ والأزمات", category: "الوقاية والحد من الآثار", standardsRef: "NRC | ISO 31000 (بند 6.5) | ISO 22301 (بند 8.4.2)", question: "هل تطبق المنشأة تدابير وقائية وهندسية وتشغيلية للحد من احتمالية وقوع الطوارئ وتقليل آثارها؟", expectedEvidence: "سجلات الصيانة الوقائية، أنظمة الإنذار والإطفاء، وتقارير السلامة المهنية." },
+      { domain: "4. إدارة الطوارئ والأزمات", category: "خطة الاستجابة للطوارئ (ERP)", standardsRef: "NRC | ISO 22301 (بند 8.4.2)", question: "هل تمتلك المنشأة خطة استجابة للطوارئ (ERP) تغطي الإخلاء، الإنقاذ، الإسعاف، واحتواء الحوادث في الميدان؟", expectedEvidence: "خطة الاستجابة للطوارئ المعتمدة، وخرائط مسارات الإخلاء ونقاط التجمع." },
+      { domain: "4. إدارة الطوارئ والأزمات", category: "خطة إدارة الأزمات (CMP)", standardsRef: "NRC | ISO 22301 (بند 8.4.3) | COSO (الاستجابة للمخاطر)", question: "هل تتوفر خطة لإدارة الأزمات على المستوى القيادي تحدد آليات اتخاذ القرار الاستراتيجي والتصعيد في الأزمات الكبرى؟", expectedEvidence: "خطة إدارة الأزمات (Crisis Management Plan)، ومصفوفة تصنيف مستويات الأزمات." },
+      { domain: "4. إدارة الطوارئ والأزمات", category: "نظام قيادة الحوادث (ICS)", standardsRef: "NRC | ISO 22301 (بند 8.4.2–8.4.3)", question: "هل تعتمد المنشأة هيكلاً واضحاً لقيادة الحوادث وإدارة العمليات الميدانية وتوزيع المهام أثناء الأزمة؟", expectedEvidence: "هيكل فريق إدارة الأزمات والطوارئ، وبطاقات المهام الفورية لكل عضو." },
+      { domain: "4. إدارة الطوارئ والأزمات", category: "الإنذار المبكر والاستشعار", standardsRef: "NRC | ISO 22301 (بند 8.4.2) | ISO 31000 (بند 6.6)", question: "هل ترتبط المنشأة بأنظمة الإنذار المبكر الوطنية وتملك آليات داخلية لإطلاق التنبيهات الفورية للمنسوبين والمستفيدين؟", expectedEvidence: "أنظمة التنبيه الجماعي، وإجراءات استقبال وتمرير بلاغات الإنذار المبكر." },
+      { domain: "4. إدارة الطوارئ والأزمات", category: "غرفة العمليات والتنسيق الوطني", standardsRef: "NRC | ISO 22301 (بند 8.4.3)", question: "هل تتوفر غرفة عمليات للطوارئ والأزمات مجهزة بوسائل اتصال بديلة وبروتوكولات تنسيق مع الجهات الوطنية المختصة؟", expectedEvidence: "دليل تشغيل غرفة العمليات (SOPs)، وقوائم الاتصال المباشر مع الدفاع المدني والجهات الوطنية." },
+      { domain: "4. إدارة الطوارئ والأزمات", category: "الاتصال الإعلامي وإدارة السمعة", standardsRef: "NRC | ISO 31000 (بند 6.2) | ISO 22301 (بند 7.4 & 8.4.3)", question: "هل توجد خطة اتصال أزمات ومتحدث رسمي معتمد لإدارة الرسائل الإعلامية والتواصل مع الجمهور أثناء الأزمات؟", expectedEvidence: "خطة الاتصال في الأزمات، وقوالب البيانات الصحفية الجاهزة." },
+      { domain: "4. إدارة الطوارئ والأزمات", category: "إدارة الموارد والمخزون الاستراتيجي", standardsRef: "NRC | ISO 22301 (بند 7.1 & 8.4)", question: "هل يتم حصر وتأمين الموارد والمعدات والمخزون الاحتياطي اللازم للاستجابة الفورية للطوارئ؟", expectedEvidence: "سجل جرد معدات الطوارئ، واتفاقيات الإسناد اللوجستي العاجل." },
+
+      // المحور الخامس: التمارين وبناء القدرات والقياس (مؤشر صمود) (38-50)
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "البرنامج السنوي للتمارين", standardsRef: "NRC | ISO 22301 (بند 8.5)", question: "هل تمتلك المنشأة برنامجاً سنوياً معتمداً للتمارين يغطي كافة الخطط والسيناريوهات بمستويات متدرجة؟", expectedEvidence: "خطة التمارين السنوية المعتمدة (نقاشية، فرضية، ميدانية، وشاملة)." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "تنفيذ التمارين الفرضية والميدانية", standardsRef: "NRC | ISO 22301 (بند 8.5)", question: "هل يتم تنفيذ تمارين دورية لاختبار خطط استمرارية الأعمال (BCP) والتعافي التقني (DRP) والاستجابة للطوارئ (ERP)؟", expectedEvidence: "سجلات تنفيذ التمارين الفرضية والميدانية، ومحاضر المراقبين والمقيمين." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "التمارين المشتركة والوطنية", standardsRef: "NRC | ISO 22301 (بند 8.5)", question: "هل تشارك المنشأة في التمارين المشتركة مع الجهات ذات العلاقة أو التمارين الوطنية التي ينظمها مجلس المخاطر الوطنية؟", expectedEvidence: "تقارير المشاركة في التمارين المشتركة والوطنية، وملاحظات التنسيق البيني." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "تقييم التمارين والدروس المستفادة", standardsRef: "NRC | ISO 22301 (بند 8.5 & 10.1) | ISO 31000 (بند 6.6)", question: "هل يتم إعداد تقارير ما بعد التنفيذ (AAR) لكل تمرين أو حادث فعلي لتوثيق الفجوات والدروس المستفادة؟", expectedEvidence: "تقارير تقييم التمارين والحوادث (After-Action Reports)." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "إغلاق الملاحظات والإجراءات التصحيحية", standardsRef: "NRC | ISO 22301 (بند 10.1) | COSO (المبدأ 16)", question: "هل يتم تحويل مخرجات التمارين والتدقيق إلى خطة إجراءات تصحيحية (CAP) ومتابعة إغلاقها ضمن جدول زمني محدد؟", expectedEvidence: "سجل متابعة الإجراءات التصحيحية ونسب الإغلاق المعتمدة." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "تأهيل المختصين وإطار الكفاءات", standardsRef: "NRC | ISO 22301 (بند 7.2) | COSO (المبدأ 4)", question: "هل يتم تأهيل وتدريب منسوبي الوحدة التنظيمية وفرق الاستجابة وفق إطار الكفاءات المعتمد من مجلس المخاطر الوطنية؟", expectedEvidence: "سجلات الشهادات المهنية، وخطط التطوير الفردي للمختصين." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "التوعية ونشر الثقافة المؤسسية", standardsRef: "NRC | ISO 22301 (بند 7.3) | COSO (المبدأ 1)", question: "هل تنفذ المنشأة برامج توعوية دورية لجميع الموظفين لترسيخ ثقافة إدارة المخاطر والاستعداد للطوارئ واستمرارية الأعمال؟", expectedEvidence: "حملات التوعية الداخلية، المواد الإرشادية، ونسب تفاعل الموظفين." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "مؤشرات الأداء والجاهزية (KPIs)", standardsRef: "NRC | ISO 22301 (بند 9.1) | ISO 31000 (بند 6.6) | COSO (المبدأ 15)", question: "هل تمتلك المنشأة مؤشرات أداء رئيسية (KPIs) لقياس فعالية وكفاءة منظومة المخاطر والطوارئ واستمرارية الأعمال؟", expectedEvidence: "بطاقة الأداء المتوازن أو لوحة مؤشرات الجاهزية المعتمدة." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "المواءمة مع مؤشر صمود الوطني", standardsRef: "NRC (مؤشر صمود) | ISO 22301 (بند 9.1)", question: "هل يتم قياس قدرات المنشأة وفق مراحل دورة الصمود الخمس (التوقع، الوقاية، الاستعداد، الاستجابة، التعافي)؟", expectedEvidence: "تقرير التقييم الذاتي لمستوى الصمود المؤسسي ومقارنته بالمستهدفات الوطنية." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "التدقيق الداخلي المستقل", standardsRef: "NRC | ISO 22301 (بند 9.2) | COSO (المبدأ 16–17)", question: "هل تخضع منظومة إدارة المخاطر والطوارئ واستمرارية الأعمال لتدقيق داخلي مستقل مرة واحدة سنوياً على الأقل؟", expectedEvidence: "تقارير التدقيق الداخلي السنوية، وردود الإدارات المعنية." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "مراجعة الإدارة العليا", standardsRef: "NRC | ISO 31000 (بند 6.7) | ISO 22301 (بند 9.3) | COSO (المراجعة)", question: "هل تجري الإدارة العليا مراجعة دورية شاملة لأداء المنظومة ومدى ملاءمتها وفعاليتها واتخاذ قرارات التحسين؟", expectedEvidence: "محاضر اجتماعات مراجعة الإدارة العليا (Management Review)." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "الابتكار والتحول الرقمي في الصمود", standardsRef: "NRC | ISO 22301 (بند 7.1 & 8.4) | COSO (التقنية)", question: "هل تستخدم المنشأة أنظمة رقمية متكاملة لإدارة المخاطر واستمرارية الأعمال وغرف العمليات لدعم سرعة القرار؟", expectedEvidence: "الأنظمة والمنصات الرقمية المستخدمة في إدارة السجلات والخطط والتنبيهات." },
+      { domain: "5. التمارين وبناء القدرات والصمود", category: "التحسين المستمر وتبادل الخبرات", standardsRef: "NRC | ISO 31000 (بند 6.7) | ISO 22301 (بند 10.2)", question: "هل توجد آلية مؤسسية للتحسين المستمر وتحديث الممارسات بناءً على أفضل الممارسات الوطنية والدولية والدروس المستفادة؟", expectedEvidence: "مبادرات التحسين المنفذة، وتحديثات السياسات والأدلة السنوية." }
+    ];
+
+    let currentIndex = 0;
+    let showResults = false;
+    const answers = questions.map(() => ({ maturity: 3, evidence: "complete" }));
+
+    function computeStandardStats() {
+      const stats = {};
+      standardsList.forEach(s => {
+        stats[s.key] = { label: s.label, count: 0, sum: 0 };
+      });
+
+      questions.forEach((q, idx) => {
+        const score = answers[idx].maturity;
+        standardsList.forEach(s => {
+          if (q.standardsRef.includes(s.key)) {
+            stats[s.key].count += 1;
+            stats[s.key].sum += score;
+          }
+        });
+      });
+
+      return stats;
+    }
+
+    function getTopGaps() {
+      const evWeight = { none: 0, unknown: 1, partial: 2, complete: 3 };
+      return questions
+        .map((q, idx) => ({
+          idx,
+          ...q,
+          maturity: answers[idx].maturity,
+          evidence: answers[idx].evidence,
+          evLabel: evidenceOptions.find(e => e.id === answers[idx].evidence).label
+        }))
+        .sort((a, b) => {
+          if (a.maturity !== b.maturity) return a.maturity - b.maturity;
+          return evWeight[a.evidence] - evWeight[b.evidence];
+        })
+        .slice(0, 5);
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+
+      if (showResults) {
+        const totalScore = answers.reduce((acc, cur) => acc + cur.maturity, 0);
+        const maxScore = questions.length * 5;
+        const percentage = Math.round((totalScore / maxScore) * 100);
+
+        const completeEvCount = answers.filter(a => a.evidence === "complete").length;
+        const partialEvCount = answers.filter(a => a.evidence === "partial").length;
+        const missingEvCount = answers.filter(a => a.evidence === "none" || a.evidence === "unknown").length;
+
+        const domainStats = {};
+        questions.forEach((q, idx) => {
+          if (!domainStats[q.domain]) {
+            domainStats[q.domain] = { sum: 0, count: 0 };
+          }
+          domainStats[q.domain].sum += answers[idx].maturity;
+          domainStats[q.domain].count += 1;
+        });
+
+        const stdStats = computeStandardStats();
+        const topGaps = getTopGaps();
+
+        let readinessStatus = "مستوى متقدم (صمود عالٍ)";
+        if (percentage < 40) readinessStatus = "مرحلة التأسيس (فجوات حرجة)";
+        else if (percentage < 65) readinessStatus = "مرحلة التطوير (تطبيق جزئي)";
+        else if (percentage < 85) readinessStatus = "مرحلة الامتثال والتطبيق";
+
+        app.innerHTML = `
+          <div class="header">
+            <div>
+              <h1>تقييم النضج والجاهزية الوطنية (50 معياراً)</h1>
+              <small>متوائم مع أطر الأمانة العامة لمجلس المخاطر الوطنية</small>
+              <span class="author-tag">${AUTHOR_NAME}</span>
+            </div>
+            <span class="badge">التقرير النهائي</span>
+          </div>
+
+          <div class="result-card">
+            <div class="score-header">
+              <div class="score-circle">
+                <span>${percentage}%</span>
+                <small style="color:#94a3b8">${totalScore} / ${maxScore}</small>
+              </div>
+              <h2 style="margin:0 0 6px 0; font-size:1.25rem;">${readinessStatus}</h2>
+              <p style="color:#94a3b8; margin:0; font-size:0.86rem;">مؤشر الجاهزية المؤسسية لإدارة المخاطر والطوارئ واستمرارية الأعمال</p>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <strong style="color:#10b981;">${completeEvCount}</strong>
+                <span>أدلة مكتملة</span>
+              </div>
+              <div class="kpi-box">
+                <strong style="color:#f59e0b;">${partialEvCount}</strong>
+                <span>أدلة جزئية</span>
+              </div>
+              <div class="kpi-box">
+                <strong style="color:#ef4444;">${missingEvCount}</strong>
+                <span>غير متوفرة / غير مؤكدة</span>
+              </div>
+            </div>
+
+            <div class="section-label">أعلى 5 فجوات تتطلب معالجة عاجلة:</div>
+            <div class="gap-box">
+              ${topGaps.map(g => `
+                <div class="gap-item">
+                  <div class="gap-top">
+                    <strong>${g.idx + 1}. ${g.category}</strong>
+                    <span class="pill-gap">${g.maturity}/5 • ${g.evLabel}</span>
+                  </div>
+                  <div class="std-note">المرجع: ${g.standardsRef}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="section-label">ملخص النضج حسب المحاور الوطنية الخمسة:</div>
+            <div class="domain-box">
+              ${Object.keys(domainStats).map(dom => {
+                const d = domainStats[dom];
+                const dPct = Math.round((d.sum / (d.count * 5)) * 100);
+                return `
+                  <div class="domain-row">
+                    <div class="domain-top">
+                      <span>${dom}</span>
+                      <strong style="color:#38bdf8;">${dPct}%</strong>
+                    </div>
+                    <div class="mini-bar"><div class="mini-fill" style="width:${dPct}%"></div></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="section-label">ملخص التغطية ومتوسط النضج حسب المعايير والأطر:</div>
+            <div class="domain-box">
+              ${standardsList.map(s => {
+                const st = stdStats[s.key];
+                const coveragePct = Math.round((st.count / questions.length) * 100);
+                const avgMaturity = st.count ? (st.sum / st.count).toFixed(2) : "0.00";
+                const maturityPct = st.count ? Math.round((st.sum / (st.count * 5)) * 100) : 0;
+                return `
+                  <div class="domain-row">
+                    <div class="domain-top">
+                      <span>${st.label}</span>
+                      <strong style="color:#10b981;">${avgMaturity} / 5 (${maturityPct}%)</strong>
+                    </div>
+                    <div class="domain-meta">التغطية: ${st.count} من ${questions.length} معياراً (${coveragePct}%)</div>
+                    <div class="mini-bar"><div class="mini-fill" style="width:${maturityPct}%; background:#10b981;"></div></div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="section-label">تفاصيل المعايير الـ 50 والأدلة الإثباتية:</div>
+            <div style="margin-bottom:20px; max-height: 420px; overflow-y: auto; padding-left: 4px;">
+              ${questions.map((q, i) => {
+                const evLabel = evidenceOptions.find(e => e.id === answers[i].evidence).label;
+                return `
+                  <div class="summary-item">
+                    <div class="summary-top">
+                      <strong>${i + 1}. ${q.category}</strong>
+                      <span class="pill">${answers[i].maturity}/5 (${maturityLevels[answers[i].maturity].label})</span>
+                    </div>
+                    <div style="color:#94a3b8; font-size:0.8rem;">حالة الدليل: <span style="color:#a7f3d0;">${evLabel}</span></div>
+                    <div class="std-note">المرجع: ${q.standardsRef}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="action-grid">
+              <button class="nav-btn btn-success" onclick="exportCSV()">تصدير Excel / CSV</button>
+              <button class="nav-btn btn-next" onclick="window.print()">حفظ PDF / طباعة</button>
+            </div>
+            <button class="nav-btn btn-prev" style="width:100%; margin-top:10px;" onclick="restart()">إعادة التقييم من البداية</button>
+            <div class="footer-credit">Prepared by ${AUTHOR_NAME}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = questions[currentIndex];
+      const currentAns = answers[currentIndex];
+      const selectedMaturity = maturityLevels.find(m => m.level === currentAns.maturity);
+      const selectedEvidence = evidenceOptions.find(e => e.id === currentAns.evidence);
+      const progressPercent = ((currentIndex + 1) / questions.length) * 100;
+
+      app.innerHTML = `
+        <div class="header">
+          <div>
+            <h1>تقييم النضج والجاهزية الوطنية</h1>
+            <small>متوائم مع مجلس المخاطر الوطنية (50 معياراً)</small>
+            <span class="author-tag">${AUTHOR_NAME}</span>
+          </div>
+          <div class="badge-group">
+            <select class="jump-select" onchange="jumpTo(this.value)" title="انتقال سريع">
+              ${questions.map((item, idx) => `<option value="${idx}" ${idx === currentIndex ? 'selected' : ''}>س${idx + 1}: ${item.category}</option>`).join("")}
+            </select>
+            <span class="badge">${currentIndex + 1} / ${questions.length}</span>
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: ${progressPercent}%"></div>
+        </div>
+
+        <div class="category-tag">${q.domain} • ${q.category}</div>
+        <h2 class="question-title">${q.question}</h2>
+        <div class="std-pill">مرجع المعايير: ${q.standardsRef}</div>
+
+        <div class="section-label">ما درجة نضج المنشأة؟</div>
+        <div class="maturity-grid">
+          ${[2, 1, 0, 5, 4, 3].map(lvl => {
+            const item = maturityLevels.find(m => m.level === lvl);
+            return `
+              <button class="option-btn ${currentAns.maturity === lvl ? 'active' : ''}" onclick="setMaturity(${lvl})">
+                <span class="num">${item.level}</span>
+                <span class="label">${item.label}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="info-box">${selectedMaturity.desc}</div>
+
+        <div class="section-label">ما حالة الدليل الإثباتي؟</div>
+        <div class="evidence-grid">
+          ${evidenceOptions.map(ev => `
+            <button class="evidence-btn ${currentAns.evidence === ev.id ? 'active' : ''}" onclick="setEvidence('${ev.id}')">
+              ${ev.label}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="evidence-desc">${selectedEvidence.desc}</div>
+        <div class="expected-evidence"><strong>الدليل المتوقع:</strong> ${q.expectedEvidence}</div>
+
+        <div class="nav-buttons">
+          <button class="nav-btn btn-prev" onclick="prev()" ${currentIndex === 0 ? "disabled" : ""}>السابق</button>
+          <button class="nav-btn btn-next" onclick="next()">${currentIndex === questions.length - 1 ? "عرض التقرير النهائي" : "التالي"}</button>
+        </div>
+
+        <div class="footer-credit">Prepared by ${AUTHOR_NAME}</div>
+      `;
+    }
+
+    function setMaturity(val) {
+      answers[currentIndex].maturity = val;
+      render();
+    }
+
+    function setEvidence(val) {
+      answers[currentIndex].evidence = val;
+      render();
+    }
+
+    function jumpTo(idx) {
+      currentIndex = parseInt(idx, 10);
+      render();
+    }
+
+    function next() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+      } else {
+        showResults = true;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function restart() {
+      currentIndex = 0;
+      showResults = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exportCSV() {
+      let csv = `\uFEFFالمعد: ${AUTHOR_NAME}\nرقم المعيار,المحور الوطني,المجال الفرعي,مرجع المعايير (ISO 31000 / ISO 22301 / COSO / NRC),السؤال,درجة النضج (من 5),التصنيف,حالة الدليل,الدليل المتوقع\n`;
+      questions.forEach((q, i) => {
+        const m = answers[i].maturity;
+        const mLabel = maturityLevels[m].label;
+        const eLabel = evidenceOptions.find(e => e.id === answers[i].evidence).label;
+        const row = [
+          i + 1,
+          `"${q.domain}"`,
+          `"${q.category}"`,
+          `"${q.standardsRef.replace(/"/g, '""')}"`,
+          `"${q.question.replace(/"/g, '""')}"`,
+          m,
+          `"${mLabel}"`,
+          `"${eLabel}"`,
+          `"${q.expectedEvidence.replace(/"/g, '""')}"`
+        ];
+        csv += row.join(",") + "\n";
+      });
+
+      const stdStats = computeStandardStats();
+      csv += "\nملخص الأطر والمعايير,عدد المعايير المغطاة,نسبة التغطية (%),متوسط النضج (من 5),نسبة النضج (%)\n";
+      standardsList.forEach(s => {
+        const st = stdStats[s.key];
+        const coveragePct = Math.round((st.count / questions.length) * 100);
+        const avgMaturity = st.count ? (st.sum / st.count).toFixed(2) : "0.00";
+        const maturityPct = st.count ? Math.round((st.sum / (st.count * 5)) * 100) : 0;
+        csv += `"${st.label}",${st.count},${coveragePct}%,${avgMaturity},${maturityPct}%\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "تقييم_النضج_مجلس_المخاطر_الوطنية_50.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    render();
+  </script>
+</body>
+</html>
